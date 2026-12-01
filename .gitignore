@@ -1,0 +1,13 @@
+# Rendered prompts (contain your local paths)
+dist/
+
+# Never commit personal job-search data
+*.docx
+*.pdf
+profile.md
+!templates/profile.md
+seen-jobs.csv
+!templates/seen-jobs.csv
+roundup-url.txt
+jobs/
+.env
