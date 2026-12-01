@@ -24,7 +24,7 @@ Two scheduled [Claude](https://claude.com/claude-code) tasks plus a folder conve
 ### 1. Clone and run the setup script
 
 ```powershell
-git clone <this-repo-url> job_search_utils
+git clone https://github.com/spenaustin/job-search-utils.git job_search_utils
 cd job_search_utils
 .\scripts\setup.ps1 -Workspace "$HOME\Job Search"
 ```
@@ -144,3 +144,7 @@ Your resume, profile, email contents and job history stay on your machine in the
 - **Task didn't run:** the computer was asleep/off, or the task is disabled.
 - **Resume over one page:** lower the content in `base-resume.docx` or raise `Page limit` in `profile.md`.
 - **Same job keeps appearing:** make sure `seen-jobs.csv` is in the workspace and its header row is intact.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
