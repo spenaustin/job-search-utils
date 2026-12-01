@@ -49,7 +49,9 @@ Copy your current resume to:
 ### 3. Set up Gmail access (read-only)
 
 1. In the Claude desktop app, open **Settings → Connectors** and add/enable **Gmail**; sign in to the Google account that receives your job alerts.
-2. When the tasks first run, approve the Gmail read tools (`search_threads`, `get_thread`, `get_message`, `list_labels`). Do **not** grant send/draft/label tools to these tasks; they are told not to use them, and not approving them gives you a second layer of protection.
+2. **Restrict it to read-only with tool permissions.** Google's consent screen is not read-only: it asks for access to view mail *and* manage drafts, and the connector's tool list includes send, reply, forward, draft, label and trash tools. The read-only control is in Claude's connector settings instead: open the Gmail connector's **Tool permissions**, leave the read-only group (search/read threads and messages, list labels) on **Always allow**, and set the **write/delete** group to **Needs approval** or, better, **Blocked**. The tasks only use `search_threads`, `get_thread`, `get_message` and `list_labels`.
+   - Exact setting names and which plans expose per-tool controls can differ; Anthropic's [Gmail connector docs](https://claude.com/docs/connectors/google/gmail) and [Google Workspace connector help article](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) are the authority.
+   - The task prompts also forbid any mailbox changes, but that is an instruction, not enforcement. Blocking the write tools is what actually enforces it.
 3. Make sure the connector is enabled for scheduled tasks too, not just interactive sessions.
 
 If you want alerts in a dedicated inbox, create a separate Gmail account for alerts and use that one.
